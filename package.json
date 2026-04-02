@@ -3,11 +3,22 @@
   "module": "index.ts",
   "private": true,
   "type": "module",
+  "bin": {
+    "agent-cli": "./src/index.js"
+  },
+  "scripts": {
+    "dev": "bun run src/index.js"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "chalk": "^5.6.2",
+    "chokidar": "^5.0.0",
     "commander": "^14.0.3",
+    "from": "^0.1.7",
+    "import": "^0.0.6",
+    "ink": "^6.8.0",
+    "react": "^19.2.4",
     "zod": "^4.3.6"
   }
 }
