@@ -4,6 +4,7 @@ import { Command } from "commander";
 import React from 'react'
 import  App  from './ui/app.jsx'
 import { render } from 'ink'
+import { loadConfig } from './config.js'
 const program = new Command();
 
 program
@@ -15,8 +16,9 @@ program
 .option('-r, --resume', 'Resume last session')
 .option('--session <id>', 'Resume a specific session by ID')
 .action((options) => {
+  const config = loadConfig({ model: options.model })
   render(React.createElement(App, {
-    options,
+    config,
     resumeSessionId: options.resume ? 'latest' : (options.session ?? null),
   }))
 });
